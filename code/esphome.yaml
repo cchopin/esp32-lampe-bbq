@@ -1,0 +1,40 @@
+# Lampe d'ambiance BBQ - configuration ESPHome
+#
+# A flasher via ESPHome (standalone ou integration Home Assistant).
+# Le ruban SK6812 RGBW est pilote en GRBW sur GPIO13.
+#
+# Avant de flasher :
+#  - copier ce fichier dans ton dossier ESPHome
+#  - remplir secrets.yaml avec wifi_ssid et wifi_password
+#  - ajuster num_leds selon la longueur reelle du ruban (30 LEDs/m)
+
+esphome:
+  name: lampe-bbq
+
+esp32:
+  board: esp32dev
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+api:
+ota:
+logger:
+
+light:
+  - platform: neopixelbus
+    type: GRBW
+    variant: SK6812
+    pin: GPIO13
+    num_leds: 30
+    name: "Lampe BBQ"
+    default_transition_length: 1s
+    gamma_correct: 2.8
+    effects:
+      - addressable_color_wipe:
+      - addressable_rainbow:
+      - addressable_fireworks:
+      - addressable_flicker:
+      - pulse:
+      - addressable_scan:
